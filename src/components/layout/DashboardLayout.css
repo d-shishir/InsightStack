@@ -1,0 +1,79 @@
+/* ========================================
+   Dashboard Layout — Three-Tier Responsive
+   
+   > 1280px : Full sidebar margin
+   768–1280 : Collapsed sidebar margin  
+   < 768px  : No sidebar margin
+   ======================================== */
+
+.app-layout {
+  min-height: 100vh;
+}
+
+.app-layout__main {
+  margin-left: var(--sidebar-width);
+  margin-top: var(--navbar-height);
+  padding: var(--space-6);
+  min-height: calc(100vh - var(--navbar-height));
+  transition: margin-left var(--transition-base);
+}
+
+/* Desktop collapsed */
+.app-layout--collapsed .app-layout__main {
+  margin-left: var(--sidebar-collapsed);
+}
+
+.app-layout--collapsed .topnav {
+  left: var(--sidebar-collapsed);
+}
+
+/* Overlay (hidden by default) */
+.app-layout__overlay {
+  display: none;
+}
+
+/* ---- Tier 2: Medium screens (768px – 1280px) ---- */
+@media (max-width: 1280px) and (min-width: 769px) {
+  .app-layout__main {
+    margin-left: var(--sidebar-collapsed);
+  }
+
+  .app-layout--collapsed .app-layout__main {
+    margin-left: var(--sidebar-collapsed);
+  }
+
+  .topnav {
+    left: var(--sidebar-collapsed) !important;
+  }
+}
+
+/* ---- Tier 3: Mobile (< 768px) ---- */
+@media (max-width: 768px) {
+  .app-layout__main {
+    margin-left: 0;
+    padding: var(--space-4);
+  }
+
+  .app-layout--collapsed .app-layout__main {
+    margin-left: 0;
+  }
+
+  .topnav {
+    left: 0 !important;
+  }
+
+  /* Show overlay when mobile sidebar is open */
+  .app-layout--mobile-open .app-layout__overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 99;
+    animation: overlayIn 0.2s ease;
+  }
+
+  @keyframes overlayIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}

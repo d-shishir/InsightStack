@@ -1,0 +1,296 @@
+/* ========================================
+   Messages Page Layout
+   ======================================== */
+
+.messages-layout {
+  display: grid;
+  grid-template-columns: 200px 1fr 1.2fr;
+  gap: var(--space-5);
+  min-height: 600px;
+}
+
+/* Sidebar */
+.messages-sidebar {
+  padding: var(--space-3);
+}
+
+.messages-sidebar__folders {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.messages-sidebar__folder {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--font-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-secondary);
+  transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+  width: 100%;
+  text-align: left;
+}
+
+.messages-sidebar__folder:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+.messages-sidebar__folder:active {
+  transform: scale(0.97);
+}
+
+.messages-sidebar__folder--active {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.messages-sidebar__folder--active:hover {
+  background: var(--color-primary-dark);
+  color: #fff;
+}
+
+.messages-sidebar__count {
+  margin-left: auto;
+  background: rgba(255,255,255,0.2);
+  padding: 1px 8px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-xs);
+  font-weight: var(--fw-semibold);
+}
+
+.messages-sidebar__folder--active .messages-sidebar__count {
+  background: rgba(255,255,255,0.25);
+}
+
+/* Message List */
+.messages-list {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.messages-list__search {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-divider);
+  position: relative;
+}
+
+.messages-list__search-icon {
+  position: absolute;
+  left: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.messages-list__search-input {
+  width: 100%;
+  padding: var(--space-2) var(--space-3) var(--space-2) 36px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  outline: none;
+  font-size: var(--font-sm);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.messages-list__search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.messages-list__items {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.messages-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--color-divider);
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+  position: relative;
+}
+
+.messages-list__item:hover {
+  background: var(--color-surface-hover);
+}
+
+.messages-list__item:active {
+  transform: scale(0.99);
+}
+
+.messages-list__item--selected {
+  background: var(--color-surface-hover);
+  border-left: 3px solid var(--color-primary);
+}
+
+.messages-list__item--unread .messages-list__sender {
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+
+.messages-list__item--unread .messages-list__subject {
+  font-weight: var(--fw-semibold);
+}
+
+.messages-list__avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-xs);
+  font-weight: var(--fw-bold);
+  flex-shrink: 0;
+}
+
+.messages-list__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.messages-list__top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: 2px;
+}
+
+.messages-list__sender {
+  font-size: var(--font-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+}
+
+.messages-list__time {
+  font-size: var(--font-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.messages-list__subject {
+  font-size: var(--font-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.messages-list__preview {
+  font-size: var(--font-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+
+.messages-list__unread-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+/* Message Detail */
+.messages-detail {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.messages-detail__content {
+  padding: var(--space-6);
+  flex: 1;
+}
+
+.messages-detail__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.messages-detail__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-sm);
+  font-weight: var(--fw-bold);
+  flex-shrink: 0;
+}
+
+.messages-detail__sender {
+  font-size: var(--font-md);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+}
+
+.messages-detail__time {
+  font-size: var(--font-xs);
+  color: var(--color-text-muted);
+}
+
+.messages-detail__subject {
+  font-size: var(--font-lg);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  margin-bottom: var(--space-5);
+}
+
+.messages-detail__body {
+  font-size: var(--font-base);
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+.messages-detail__actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-divider);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .messages-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .messages-sidebar {
+    display: none;
+  }
+
+  .messages-detail {
+    display: none;
+  }
+}
+
+@media (max-width: 1200px) and (min-width: 1025px) {
+  .messages-layout {
+    grid-template-columns: 180px 1fr 1fr;
+  }
+}
